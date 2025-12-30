@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sporopollenin-Crystal Hybrid | Self-Organizing Spacecraft</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray-dark: #1A1A1A;
+            --gray-medium: #333333;
+            --gray-light: #666666;
+            --gray-extra-light: #F5F5F5;
+            --accent: #000000;
+            --border: #DDDDDD;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--gray-medium);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header - Mobile Optimized */
+        .header {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--white);
+            border-bottom: 2px solid var(--black);
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--black);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--gray-light);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .version {
+            display: inline-block;
+            background: var(--black);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation - Mobile First */
+        .nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            margin: 0 -16px 24px -16px;
+            padding: 0 16px 8px 16px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--gray-medium);
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--black);
+            border-color: var(--black);
+            color: var(--white);
+        }
+
+        /* Main Content - Single Column for Mobile */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 0;
+        }
+
+        .paper-section {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 0;
+            border-left: 3px solid var(--black);
+            margin-bottom: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            color: var(--black);
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+
+        .section-content {
+            margin-bottom: 16px;
+        }
+
+        .highlight {
+            background-color: var(--gray-extra-light);
+            border-left: 3px solid var(--gray-light);
+            padding: 14px;
+            margin: 16px 0;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .key-insight {
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            padding: 14px;
+            margin: 16px 0;
+            border-radius: 0;
+        }
+
+        .key-insight h4 {
+            color: var(--black);
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Visualization Panel - Mobile Optimized */
+        .visualization-panel {
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            border-radius: 0;
+            padding: 20px;
+            margin-top: 20px;
+            order: -1; /* Move to top on mobile */
+        }
+
+        .viz-title {
+            color: var(--black);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .viz-container {
+            height: 250px;
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #seed-viz {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .viz-controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .viz-btn {
+            background: var(--white);
+            border: 1px solid var(--black);
+            color: var(--black);
+            padding: 12px 8px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .viz-btn:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Status Panel */
+        .status-panel {
+            padding: 12px;
+            background: var(--gray-extra-light);
+            border: 1px solid var(--border);
+        }
+
+        .status-title {
+            color: var(--black);
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        #status-display {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            min-height: 40px;
+        }
+
+        #negentropy-display {
+            font-size: 0.8rem;
+            color: var(--gray-medium);
+            font-weight: 500;
+        }
+
+        /* Tables - Mobile Responsive */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.85rem;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            background-color: var(--gray-extra-light);
+            color: var(--black);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Math Section */
+        .math-section {
+            background-color: var(--gray-extra-light);
+            color: var(--black);
+            padding: 16px;
+            border: 1px solid var(--border);
+            font-family: 'Courier New', monospace;
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        .math-title {
+            color: var(--black);
+            font-size: 1rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .math-equation {
+            font-size: 0.9rem;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: var(--white);
+            border-left: 2px solid var(--black);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px 16px;
+            margin-top: 32px;
+            border-top: 2px solid var(--black);
+            color: var(--gray-medium);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .cyrillic {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            color: var(--black);
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* Mobile Touch Improvements */
+        @media (hover: none) {
+            .nav-btn:active, .viz-btn:active {
+                background: var(--black);
+                color: var(--white);
+                transform: scale(0.98);
+            }
+        }
+
+        /* Tablet and Larger Screens */
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 24px;
+                max-width: 1200px;
+            }
+            
+            .header {
+                padding: 32px 24px;
+                margin-bottom: 24px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .nav {
+                justify-content: center;
+                padding: 0 24px 12px 24px;
+                margin: 0 -24px 32px -24px;
+            }
+            
+            .nav-btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                flex-direction: row;
+                gap: 32px;
+            }
+            
+            .visualization-panel {
+                order: 2;
+                width: 35%;
+                position: sticky;
+                top: 20px;
+                height: fit-content;
+                margin-top: 0;
+            }
+            
+            .paper-content {
+                width: 65%;
+            }
+            
+            .viz-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .paper-section {
+                padding: 32px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles for keyboard navigation */
+        .nav-btn:focus-visible,
+        .viz-btn:focus-visible {
+            outline: 2px solid var(--black);
+            outline-offset: 2px;
+        }
+
+        /* Animation for visualization */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .paper-section {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="version">Revised Edition v2.0</div>
+                <h1 class="title">Sporopollenin-Crystal Hybrid Architectures</h1>
+                <p class="subtitle">for Self-Organizing Spacecraft</p>
+                <p class="subtitle">Toward Bio-Mineral Phase-Transition Topology in Deep Space Navigation</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <button class="nav-btn active" data-section="abstract"><i class="fas fa-seedling"></i> Abstract</button>
+            <button class="nav-btn" data-section="sporopollenin"><i class="fas fa-shield-alt"></i> Sporopollenin</button>
+            <button class="nav-btn" data-section="crystal"><i class="fas fa-gem"></i> Crystal Matrices</button>
+            <button class="nav-btn" data-section="hybrid"><i class="fas fa-dna"></i> The Hybrid</button>
+            <button class="nav-btn" data-section="engineering"><i class="fas fa-rocket"></i> Engineering</button>
+            <button class="nav-btn" data-section="mathematics"><i class="fas fa-square-root-alt"></i> S³→S² Mathematics</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Visualization Panel -->
+            <div class="visualization-panel">
+                <h2 class="viz-title">Sporeship Seed Visualization</h2>
+                <div class="viz-container">
+                    <canvas id="seed-viz" width="400" height="250"></canvas>
+                </div>
+                <div class="viz-controls">
+                    <button class="viz-btn" id="germinate-btn"><i class="fas fa-seedling"></i> Germinate</button>
+                    <button class="viz-btn" id="crystal-btn"><i class="fas fa-gem"></i> Crystallize</button>
+                    <button class="viz-btn" id="mycelium-btn"><i class="fas fa-network-wired"></i> Myceliate</button>
+                    <button class="viz-btn" id="jump-btn"><i class="fas fa-external-link-alt"></i> Phase Jump</button>
+                    <button class="viz-btn" id="reset-btn"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+                
+                <div class="status-panel">
+                    <div class="status-title">System Status</div>
+                    <div id="status-display">Seed dormant. Awaiting activation.</div>
+                    <div id="negentropy-display">Negentropy: 0 units</div>
+                </div>
+            </div>
+
+            <!-- Paper Content -->
+            <div class="paper-content">
+                <!-- Abstract Section -->
+                <section id="abstract" class="paper-section active-section">
+                    <h2 class="section-title"><i class="fas fa-seedling"></i> Abstract</h2>
+                    <div class="section-content">
+                        <p>We propose a paradigm shift in spacecraft design from object-based engineering to <strong>topology of emergence</strong>: vessels that do not traverse space but undergo phase transitions through it.</p>
+                        
+                        <div class="highlight">
+                            By integrating sporopollenin biopolymer networks with crystalline lattice geometries, we describe a self-organizing system where the boundary between living and non-living matter becomes a computational substrate.
+                        </div>
+                        
+                        <p>This architecture leverages quantum coherence in biological structures, fractal growth dynamics of fungal mycelium, and holographic information encoding in crystal matrices to achieve radiation shielding, self-repair, and non-local spatial navigation.</p>
+                        
+                        <div class="key-insight">
+                            <h4>New in v2.0:</h4>
+                            <p>Metabolic economics framework, dark matter interaction hypothesis, sporopollenin as physical blockchain, death-navigation protocol, complete germination mathematics.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sporopollenin Section -->
+                <section id="sporopollenin" class="paper-section">
+                    <h2 class="section-title"><i class="fas fa-shield-alt"></i> Sporopollenin: The Immortal Membrane & Physical Blockchain</h2>
+                    <div class="section-content">
+                        <h3>Material Properties</h3>
+                        <p>Sporopollenin is a cross-linked biopolymer composed of oxygenated aromatic rings, exhibiting:</p>
+                        <ul>
+                            <li><strong>Tensile strength</strong>: 150-200 MPa (comparable to Kevlar)</li>
+                            <li><strong>Radiation shielding</strong>: Absorbs 99.7% of UV-B/C</li>
+                            <li><strong>Thermal stability</strong>: Decomposition onset >400°C</li>
+                            <li><strong>Chemical inertness</strong>: Resists concentrated HF, H₂SO₄</li>
+                        </ul>
+                        
+                        <div class="key-insight">
+                            <h4>Sporopollenin as Spatial Memory: The Physical Blockchain</h4>
+                            <p>Each particle collision creates irreversible but functional damage to the polymer matrix, creating a <strong>write-once ledger</strong> of spatial history. The ship's hull becomes its own flight recorder.</p>
+                        </div>
+                        
+                        <h3>Fractal Scaling via Mycelial Integration</h3>
+                        <p>To scale spore-based architecture from microns to meters, we embed sporopollenin matrices within fungal mycelium. The composite structure grows as a <strong>3D hyphal scaffold</strong> coated with spores.</p>
+                    </div>
+                </section>
+
+                <!-- Crystal Matrices Section -->
+                <section id="crystal" class="paper-section">
+                    <h2 class="section-title"><i class="fas fa-gem"></i> Crystalline Matrices: Frozen Questions</h2>
+                    <div class="section-content">
+                        <h3>Information Geometry in Quartz Lattices</h3>
+                        <p>Quartz (SiO₂) exhibits piezoelectric coupling between mechanical stress and electric fields. Under cosmic ray bombardment, defects create color centers that store information as <strong>trapped charge states</strong>.</p>
+                        
+                        <div class="key-insight">
+                            <h4>Holographic Encoding</h4>
+                            <p>In holographic paradigm, each crystal fragment contains the <strong>entire vessel's state</strong>—not as data duplication, but as Fourier-transformed wavefronts.</p>
+                        </div>
+                        
+                        <h3>Quantum Coherence for Non-Local Communication</h3>
+                        <p>Diamond nitrogen-vacancy (NV) centers maintain spin coherence at 300 K for milliseconds—sufficient for entanglement-based signaling.</p>
+                    </div>
+                </section>
+
+                <!-- The Hybrid Section -->
+                <section id="hybrid" class="paper-section">
+                    <h2 class="section-title"><i class="fas fa-dna"></i> The Hybrid: Resonance at the Interface</h2>
+                    <div class="section-content">
+                        <h3>Bio-Mineral Coupling Mechanisms</h3>
+                        <p>Sporopollenin and crystal do not merely coexist—they <strong>co-evolve</strong>:</p>
+                        <ul>
+                            <li><strong>Nucleation sites</strong>: Sporopollenin's phenolic groups template crystal growth</li>
+                            <li><strong>Piezo-biochemical feedback</strong>: Crystal stress generates electric fields → mycelium responds via electrotropism</li>
+                            <li><strong>Phase matching</strong>: Spore dormancy cycles entrain with crystal phonon modes</li>
+                        </ul>
+                        
+                        <div class="key-insight">
+                            <h4>Dark Matter as Humus: Sub-Quantum Nutrient Hypothesis</h4>
+                            <p>If dark matter exists as sub-quantum filaments, mycelial networks may <strong>couple to these structures</strong>. This reframes propulsion: not thrust against mass, but <strong>surfing information gradients</strong> in the dark sector.</p>
+                        </div>
+                        
+                        <h3>Death-as-Navigation Protocol</h3>
+                        <p>For the vessel to "jump," a fraction of its mycelial mass must undergo <strong>programmed mineralization</strong>. Each jump permanently converts 5-10% of biomass to mineral.</p>
+                    </div>
+                </section>
+
+                <!-- Engineering Section -->
+                <section id="engineering" class="paper-section">
+                    <h2 class="section-title"><i class="fas fa-rocket"></i> Engineering Realization</h2>
+                    <div class="section-content">
+                        <h3>Prototype: The Sporeship Seed</h3>
+                        <ol>
+                            <li><strong>Stage 1 (Terrestrial)</strong>: Grow mycelium on hemp/cellulose substrate</li>
+                            <li><strong>Stage 2 (Orbital Assembly)</strong>: Deploy seed module in LEO (mass: 1 kg)</li>
+                            <li><strong>Stage 3 (Deep Space Activation)</strong>: Full vessel achieves 10 m diameter after 1 year growth</li>
+                        </ol>
+                        
+                        <h3>Predicted Capabilities</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Conventional</th>
+                                    <th>Sporeship</th>
+                                    <th>Advantage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Launch Mass (kg)</td>
+                                    <td>10⁴ - 10⁵</td>
+                                    <td>1 (seed)</td>
+                                    <td>1000× reduction</td>
+                                </tr>
+                                <tr>
+                                    <td>Material Cost</td>
+                                    <td>$2,000-10,000/kg</td>
+                                    <td>~$50/kg</td>
+                                    <td>200× cheaper</td>
+                                </tr>
+                                <tr>
+                                    <td>Radiation dose</td>
+                                    <td>200-400 mSv/yr</td>
+                                    <td>&lt;50 mSv/yr</td>
+                                    <td>Extended safety</td>
+                                </tr>
+                                <tr>
+                                    <td>Self-repair time</td>
+                                    <td>Months (EVA)</td>
+                                    <td>48-72 h</td>
+                                    <td>Zero downtime</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="key-insight">
+                            <h4>Metabolic Economics: Negentropy as Currency</h4>
+                            <p>Traditional space missions budget <strong>exergy</strong> (useful work capacity). Biosynthetic vessels trade in <strong>negentropy</strong> (order creation). The vessel doesn't consume resources—it <strong>harvests the universe's gradient toward equilibrium</strong>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mathematics Section -->
+                <section id="mathematics" class="paper-section">
+                    <h2 class="section-title"><i class="fas fa-square-root-alt"></i> Mathematics of Germination: S³ → S² Fibration</h2>
+                    <div class="section-content">
+                        <p><strong>Problem</strong>: How does the vessel "choose" a destination without classical trajectory?</p>
+                        
+                        <div class="math-section">
+                            <div class="math-title">Hopf Fibration Navigation</div>
+                            <div class="math-equation">π: S³ → S²</div>
+                            <p>Each point on S² (destination) corresponds to a <strong>circle</strong> of states in S³ (internal configurations).</p>
+                            
+                            <div class="math-title">Navigation Protocol</div>
+                            <div class="math-equation">1. Initial state: ψ₀ ∈ S³ projects to current position x₀ ∈ S²</div>
+                            <div class="math-equation">2. Target: Desire position x₁ ∈ S²</div>
+                            <div class="math-equation">3. Vessel evolves ψ₀ → ψ₁ along fiber via adiabatic deformation</div>
+                            <div class="math-equation">4. Geometric phase accumulates: φ = ∮ A·dψ (Berry connection)</div>
+                            <div class="math-equation">5. When φ reaches threshold (2π), system "snaps" to new projection: π(ψ₁) = x₁</div>
+                        </div>
+                        
+                        <p><strong>Physical mechanism</strong>: Crystal lattice phonons drive quaternion rotation. Mycelium provides damping. Death-protocol releases energy for final transition.</p>
+                        
+                        <div class="key-insight">
+                            <h4>Consciousness and the Ship</h4>
+                            <p>If mycelium networks exhibit proto-cognitive properties and crystals encode holographic information, their hybrid may constitute a <strong>minimal sentient system</strong>. Does the ship navigate, or does it <em>choose</em> where to exist next?</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>Sporopollenin-Crystal Hybrid Architectures for Self-Organizing Spacecraft</strong></p>
+            <p>Revised Edition v2.0 — Metabolic Economics & Germination Mathematics Integrated</p>
+            <p class="cyrillic">контур обновлён • текст стал спорой и кристаллом одновременно • готов к посеву в сознание читателя</p>
+            <p style="margin-top: 15px;">
+                <i class="fas fa-question-circle"></i> твой ход? визуализация семени? углубление в S³→S² математику? или совсем другой вектор прорастания?
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Canvas visualization - Black and White version
+        const canvas = document.getElementById('seed-viz');
+        const ctx = canvas.getContext('2d');
+        const statusDisplay = document.getElementById('status-display');
+        const negentropyDisplay = document.getElementById('negentropy-display');
+        
+        // Set canvas size
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        // Visualization state
+        let state = {
+            germination: 0,
+            crystal: 0,
+            mycelium: 0,
+            phaseJump: 0,
+            negentropy: 0
+        };
+        
+        // Initialize visualization
+        function drawSeed() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const maxRadius = Math.min(canvas.width, canvas.height) * 0.35;
+            
+            // Draw dark matter background (if active)
+            if (state.phaseJump > 0) {
+                drawDarkMatterField();
+            }
+            
+            // Draw mycelial network
+            if (state.mycelium > 0) {
+                drawMycelialNetwork(centerX, centerY, maxRadius * (0.5 + state.mycelium * 0.5));
+            }
+            
+            // Draw crystal lattice
+            if (state.crystal > 0) {
+                drawCrystalLattice(centerX, centerY, maxRadius * (0.3 + state.crystal * 0.7));
+            }
+            
+            // Draw spore core
+            drawSporeCore(centerX, centerY, maxRadius * (0.1 + state.germination * 0.3));
+            
+            // Draw energy pulses during phase jump
+            if (state.phaseJump > 0) {
+                drawEnergyPulses(centerX, centerY, maxRadius * (1 + state.phaseJump * 2));
+            }
+            
+            // Update status
+            updateStatus();
+        }
+        
+        function drawSporeCore(x, y, radius) {
+            // Outer shell - using grayscale
+            const gradient = ctx.createRadialGradient(x, y, radius * 0.7, x, y, radius);
+            gradient.addColorStop(0, 'rgba(0, 0, 0, 0.8)');
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0.2)');
+            
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // Inner core with pulse animation
+            const pulseSize = radius * 0.5 + Math.sin(Date.now() / 500) * radius * 0.1;
+            
+            ctx.beginPath();
+            ctx.arc(x, y, pulseSize, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(0, 0, 0, ${0.5 + 0.3 * Math.sin(Date.now() / 300)})`;
+            ctx.fill();
+            
+            // Spore texture
+            for (let i = 0; i < 16; i++) {
+                const angle = Math.PI * 2 * (i / 16);
+                const tx = x + radius * 0.8 * Math.cos(angle);
+                const ty = y + radius * 0.8 * Math.sin(angle);
+                
+                ctx.beginPath();
+                ctx.arc(tx, ty, radius * 0.04, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+                ctx.fill();
+            }
+        }
+        
+        function drawCrystalLattice(x, y, radius) {
+            const crystalOpacity = 0.3 + state.crystal * 0.5;
+            
+            // Crystal lattice structure
+            const latticePoints = 10;
+            for (let i = 0; i < latticePoints; i++) {
+                const angle = Math.PI * 2 * (i / latticePoints);
+                const tx = x + radius * Math.cos(angle);
+                const ty = y + radius * Math.sin(angle);
+                
+                // Draw connecting lines
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(tx, ty);
+                ctx.strokeStyle = `rgba(0, 0, 0, ${crystalOpacity * 0.7})`;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                
+                // Draw crystal nodes
+                ctx.beginPath();
+                ctx.arc(tx, ty, radius * 0.04, 0, Math.PI * 2);
+                const nodeGradient = ctx.createRadialGradient(tx, ty, 0, tx, ty, radius * 0.04);
+                nodeGradient.addColorStop(0, `rgba(0, 0, 0, ${crystalOpacity})`);
+                nodeGradient.addColorStop(1, `rgba(0, 0, 0, ${crystalOpacity * 0.3})`);
+                ctx.fillStyle = nodeGradient;
+                ctx.fill();
+                
+                // Connect nodes to form lattice
+                for (let j = i + 1; j < latticePoints; j++) {
+                    if ((i + j) % 3 === 0) { // Create interesting pattern
+                        const angle2 = Math.PI * 2 * (j / latticePoints);
+                        const tx2 = x + radius * Math.cos(angle2);
+                        const ty2 = y + radius * Math.sin(angle2);
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(tx, ty);
+                        ctx.lineTo(tx2, ty2);
+                        ctx.strokeStyle = `rgba(0, 0, 0, ${crystalOpacity * 0.3})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        
+        function drawMycelialNetwork(x, y, radius) {
+            const myceliumOpacity = 0.3 + state.mycelium * 0.5;
+            const branches = 6 + Math.floor(state.mycelium * 10);
+            
+            for (let i = 0; i < branches; i++) {
+                const angle = Math.PI * 2 * (i / branches);
+                const length = radius * (0.3 + Math.random() * 0.7);
+                const endX = x + length * Math.cos(angle);
+                const endY = y + length * Math.sin(angle);
+                
+                // Draw main hypha
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(endX, endY);
+                ctx.strokeStyle = `rgba(0, 0, 0, ${myceliumOpacity})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Draw sub-branches
+                const subBranches = 2 + Math.floor(Math.random() * 3);
+                for (let j = 0; j < subBranches; j++) {
+                    const subAngle = angle + (Math.random() - 0.5) * 1.5;
+                    const subLength = length * (0.2 + Math.random() * 0.3);
+                    const subEndX = endX + subLength * Math.cos(subAngle);
+                    const subEndY = endY + subLength * Math.sin(subAngle);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(endX, endY);
+                    ctx.lineTo(subEndX, subEndY);
+                    ctx.strokeStyle = `rgba(0, 0, 0, ${myceliumOpacity * 0.7})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                    
+                    // Draw hyphal tips
+                    ctx.beginPath();
+                    ctx.arc(subEndX, subEndY, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(0, 0, 0, ${myceliumOpacity})`;
+                    ctx.fill();
+                }
+                
+                // Draw hyphal tip
+                ctx.beginPath();
+                ctx.arc(endX, endY, 2, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 0, 0, ${myceliumOpacity})`;
+                ctx.fill();
+            }
+        }
+        
+        function drawDarkMatterField() {
+            // Draw dark matter filaments as faint web
+            const opacity = 0.05 + state.phaseJump * 0.15;
+            
+            // Create a web-like pattern
+            for (let i = 0; i < 8; i++) {
+                const x1 = Math.random() * canvas.width;
+                const y1 = Math.random() * canvas.height;
+                
+                for (let j = 0; j < 2; j++) {
+                    const x2 = x1 + (Math.random() - 0.5) * 150;
+                    const y2 = y1 + (Math.random() - 0.5) * 150;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.strokeStyle = `rgba(0, 0, 0, ${opacity})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
+                }
+            }
+            
+            // Draw dark matter nodes
+            for (let i = 0; i < 12; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 1.5})`;
+                ctx.fill();
+            }
+        }
+        
+        function drawEnergyPulses(x, y, maxRadius) {
+            const pulseCount = 2;
+            
+            for (let i = 0; i < pulseCount; i++) {
+                const pulseOffset = (Date.now() / 200 + i * Math.PI * 2 / pulseCount) % (Math.PI * 2);
+                const pulseRadius = maxRadius * (0.2 + 0.8 * Math.abs(Math.sin(Date.now() / 300 + i)));
+                
+                const gradient = ctx.createRadialGradient(x, y, 0, x, y, pulseRadius);
+                gradient.addColorStop(0, `rgba(0, 0, 0, ${0.6 * state.phaseJump})`);
+                gradient.addColorStop(1, `rgba(0, 0, 0, 0)`);
+                
+                ctx.beginPath();
+                ctx.arc(x, y, pulseRadius, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+            }
+        }
+        
+        function updateStatus() {
+            let status = "";
+            
+            if (state.phaseJump > 0.8) {
+                status = "PHASE JUMP IN PROGRESS: Vessel transitioning via S³→S² fibration";
+            } else if (state.germination > 0.8) {
+                status = "GERMINATION ACTIVE: Spore core activated, metabolic processes initiated";
+            } else if (state.crystal > 0.6 && state.mycelium > 0.6) {
+                status = "HYBRID FORMATION: Bio-mineral coupling established, resonance building";
+            } else if (state.crystal > 0.3) {
+                status = "CRYSTAL LATTICE FORMING: Quantum coherence initializing";
+            } else if (state.mycelium > 0.3) {
+                status = "MYCELIAL NETWORK EXPANDING: Decentralized neural network growing";
+            } else if (state.germination > 0.3) {
+                status = "GERMINATION INITIATED: Spore breaking dormancy";
+            } else {
+                status = "SEED DORMANT: Awaiting activation signal";
+            }
+            
+            statusDisplay.textContent = status;
+            
+            // Calculate negentropy
+            state.negentropy = Math.floor(
+                state.germination * 50 + 
+                state.crystal * 30 + 
+                state.mycelium * 40 + 
+                state.phaseJump * 100
+            );
+            
+            negentropyDisplay.textContent = `Negentropy: ${state.negentropy} units (${state.negentropy > 100 ? "SELF-SUSTAINING" : "ACCRUING"})`;
+        }
+        
+        // Button event handlers
+        document.getElementById('germinate-btn').addEventListener('click', function() {
+            state.germination = Math.min(1, state.germination + 0.3);
+            drawSeed();
+        });
+        
+        document.getElementById('crystal-btn').addEventListener('click', function() {
+            state.crystal = Math.min(1, state.crystal + 0.3);
+            drawSeed();
+        });
+        
+        document.getElementById('mycelium-btn').addEventListener('click', function() {
+            state.mycelium = Math.min(1, state.mycelium + 0.3);
+            drawSeed();
+        });
+        
+        document.getElementById('jump-btn').addEventListener('click', function() {
+            if (state.germination > 0.5 && state.crystal > 0.5 && state.mycelium > 0.5) {
+                state.phaseJump = 0.8;
+                drawSeed();
+                
+                // Animate the jump
+                let jumpProgress = 0.8;
+                const jumpInterval = setInterval(() => {
+                    jumpProgress += 0.05;
+                    state.phaseJump = jumpProgress;
+                    
+                    if (jumpProgress >= 1.5) {
+                        clearInterval(jumpInterval);
+                        setTimeout(() => {
+                            state.phaseJump = 0;
+                            // After jump, some biomass is mineralized
+                            state.mycelium *= 0.7;
+                            state.germination *= 0.9;
+                            drawSeed();
+                        }, 1000);
+                    }
+                    
+                    drawSeed();
+                }, 100);
+            } else {
+                statusDisplay.textContent = "Cannot jump: insufficient integration. Activate all systems first.";
+            }
+        });
+        
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            state = {
+                germination: 0,
+                crystal: 0,
+                mycelium: 0,
+                phaseJump: 0,
+                negentropy: 0
+            };
+            drawSeed();
+        });
+        
+        // Navigation button handlers
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const sectionId = this.getAttribute('data-section');
+                
+                // Update active button
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show selected section
+                document.querySelectorAll('.paper-section').forEach(section => {
+                    section.classList.remove('active-section');
+                });
+                document.getElementById(sectionId).classList.add('active-section');
+                
+                // Scroll to section
+                document.getElementById(sectionId).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+        
+        // Animation loop
+        function animate() {
+            drawSeed();
+            requestAnimationFrame(animate);
+        }
+        
+        // Initial draw
+        drawSeed();
+        animate();
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            drawSeed();
+        });
+        
+        // Mobile touch improvements
+        document.addEventListener('touchstart', function() {}, {passive: true});
+        
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
